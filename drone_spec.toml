@@ -1,0 +1,38 @@
+[drone]
+name = "HELIOS 0302 DRAGONFLY Stabilized Drone"
+num_props = 4
+
+[battery]
+cell_mass_g = 46.25  # Molicel P28A (185g pack / 4 cells = 46.25g per cell effective with wiring overhead, raw cell ~46g)
+cell_voltage_nominal = 3.7  # Li-Ion nominal
+capacity_per_cell_mah = 2800
+s_series = 4
+p_parallel = 1
+
+[motor]
+name = "T-Motor F2004"
+kv = 3000
+mass_g = 16.5
+resistance_ohm = 0.110  # Estimated for 2004 3000KV (Typically 100-120 mOhm)
+no_load_current_a = 0.55 # Estimated
+max_power_w = 400
+
+[prop]
+name = "Gemfan D90-3"
+diameter_inch = 3.54 # 90mm = 3.54 inch
+pitch_inch = 3.0    # D90-3 has 3 inch pitch
+num_blades = 3
+mass_g = 2.3
+
+[frame]
+# Total Dry Weight goal: 287.7 g
+# Frame (138) + FC (15) + GPS (10) + Flow (5) + Lidar (5) + RX (2) + VTX (5.5) + Cam (9) + Ant (3) + Misc (20) = 212.5 g
+# Wait, Spec said Dry Weight 287.7g?
+# Let's sum components from spec: 
+# 138+15+66(motors)+9.2(props)+10+5+5+2+5.5+9+3+20 = 287.7g. Correct.
+# This Frame params object is "Dry Weight WITHOUT Motors/Props/Battery".
+# So: 287.7 - 66 (motors) - 9.2 (props) = 212.5 g.
+mass_g = 212.5 
+drag_coefficient = 0.9 # Ducts
+frontal_area_m2 = 0.018 # Ducts
+avionics_power_w = 12.0 # High power avionics
