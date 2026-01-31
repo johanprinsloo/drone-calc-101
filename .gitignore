@@ -2,13 +2,9 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.DS_Store
 .env
 .venv/
 env/
 venv/
 ENV/
-.gemini/
-.agent/
-reports/images/
-reports/*.png
+
